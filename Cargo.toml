@@ -33,7 +33,7 @@ eframe = { version = "0.37", default-features = false, features = [
     "wayland",
     "wgpu",
 ] }
-egui_plot = "0.38"
+egui_plot = "0.39"
 ringbuffer = "0.16"
 
 [dev-dependencies]
