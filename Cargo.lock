@@ -554,20 +554,29 @@ version = "0.37.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "31bcbef0d4263a63eb32c4834e5d711613035ce1333468e107d928923e21e6e2"
 dependencies = [
+ "emath 0.37.0",
+]
+
+[[package]]
+name = "ecolor"
+version = "0.38.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ad0cd7b06ea90f9f9dc0170e86e3965fbef8361954f934dd1eefb0d966e75da5"
+dependencies = [
  "bytemuck",
- "emath",
+ "emath 0.38.1",
 ]
 
 [[package]]
 name = "eframe"
-version = "0.37.0"
+version = "0.38.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9c5642501a65ca657d05f00c643a5c14ff2346cb3818032bfe23d58e1f8e5f84"
+checksum = "a824764eaf4d7d9752c4642a54c105f0cbe35068823520b0120604b1b15f03fe"
 dependencies = [
  "ahash",
  "bytemuck",
  "document-features",
- "egui",
+ "egui 0.38.1",
  "egui-wgpu",
  "egui-winit",
  "egui_glow",
@@ -603,8 +612,27 @@ dependencies = [
  "accesskit",
  "ahash",
  "bitflags 2.13.2",
- "emath",
- "epaint",
+ "emath 0.37.0",
+ "epaint 0.37.0",
+ "itertools",
+ "log",
+ "nohash-hasher",
+ "profiling",
+ "smallvec",
+ "unicode-segmentation",
+]
+
+[[package]]
+name = "egui"
+version = "0.38.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "45edb9465240e7d8b3837bacfeb690bce8bf9d8a63a02de7e6c1f8ae7285db26"
+dependencies = [
+ "accesskit",
+ "ahash",
+ "bitflags 2.13.2",
+ "emath 0.38.1",
+ "epaint 0.38.1",
  "itertools",
  "log",
  "nohash-hasher",
@@ -616,15 +644,15 @@ dependencies = [
 
 [[package]]
 name = "egui-wgpu"
-version = "0.37.0"
+version = "0.38.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0309cbe1febed48af5b974e4bcc424b35e9664863a4d402697147b57a488c864"
+checksum = "e82e660b4546ed85f3130a3aed566861d59fa3b01ed2dc61c42b63224c64088e"
 dependencies = [
  "ahash",
  "bytemuck",
  "document-features",
- "egui",
- "epaint",
+ "egui 0.38.1",
+ "epaint 0.38.1",
  "log",
  "profiling",
  "thiserror 2.0.21",
@@ -636,14 +664,14 @@ dependencies = [
 
 [[package]]
 name = "egui-winit"
-version = "0.37.0"
+version = "0.38.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e4e449f4c4a2a60c7ccb4ba7fa4078417bfe1f9ddc03b5e05ce75748e33a70de"
+checksum = "a9521a24eb1fa605e4243e1275f9eaeb82759bef4b6ce9da0eecd371e5bd9390"
 dependencies = [
  "arboard",
  "block2 0.6.2",
  "bytemuck",
- "egui",
+ "egui 0.38.1",
  "log",
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
@@ -658,12 +686,12 @@ dependencies = [
 
 [[package]]
 name = "egui_glow"
-version = "0.37.0"
+version = "0.38.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9275ca5cc35a6b7c94e0e8cedf22542f66cb0cf45ed8ab2657c78ff49fec7268"
+checksum = "2a0b25f3049f3c6a8dd5b5ed60276e3e8d2f0b36835bdecd5d68c1ed0fa245e7"
 dependencies = [
  "bytemuck",
- "egui",
+ "egui 0.38.1",
  "glow",
  "log",
  "profiling",
@@ -677,8 +705,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3c34f8fe086d7e69ce558dcc85f7c7be593092525d01cb30caa560044bc2bbaa"
 dependencies = [
  "ahash",
- "egui",
- "emath",
+ "egui 0.37.0",
+ "emath 0.37.0",
  "nohash-hasher",
 ]
 
@@ -693,6 +721,12 @@ name = "emath"
 version = "0.37.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e73ce90f54750be8672c02be0743fe47530e6f251e066f0ee2869b59eb297af5"
+
+[[package]]
+name = "emath"
+version = "0.38.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "81529a8267210f2d5956e1b248113915992b98046a2815a1e3e9989bf30e2c75"
 dependencies = [
  "bytemuck",
 ]
@@ -704,10 +738,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "97bac86ae3dde93fc3951e790951caea739ff39a6c89d909cdaf1d9278dbb1bd"
 dependencies = [
  "ahash",
- "bytemuck",
- "ecolor",
- "emath",
- "epaint_default_fonts",
+ "ecolor 0.37.0",
+ "emath 0.37.0",
  "font-types",
  "harfrust 0.12.0",
  "log",
@@ -720,14 +752,40 @@ dependencies = [
  "unicode-general-category",
  "unicode-properties",
  "unicode-segmentation",
- "vello_cpu",
+ "vello_cpu 0.2.0",
+]
+
+[[package]]
+name = "epaint"
+version = "0.38.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7e3c896059bf64a121101c8f6c2f45d067f95a8856e197f31a1b362c3e7380ba"
+dependencies = [
+ "ahash",
+ "bytemuck",
+ "ecolor 0.38.1",
+ "emath 0.38.1",
+ "epaint_default_fonts",
+ "font-types",
+ "harfrust 0.15.0",
+ "log",
+ "nohash-hasher",
+ "parking_lot",
+ "profiling",
+ "self_cell",
+ "skrifa 0.49.0",
+ "smallvec",
+ "unicode-general-category",
+ "unicode-properties",
+ "unicode-segmentation",
+ "vello_cpu 0.4.0",
 ]
 
 [[package]]
 name = "epaint_default_fonts"
-version = "0.37.0"
+version = "0.38.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cfc1cc505827f4c23eedc297975a0fd038268d41293f389dd8ff3b574aefab19"
+checksum = "ce0a6abdf4287d0cf22a9f1e0e7397e1a8cf7ac7210c5161e82db904e7fdafe4"
 
 [[package]]
 name = "equivalent"
@@ -780,6 +838,23 @@ name = "fearless_simd"
 version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b97b65636e5b9ef369943878ac74335ba1c55c1cb6adbf1e2c293c624248d693"
+
+[[package]]
+name = "fearless_simd"
+version = "1.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f01f72121f35ff82c86494a151be666e9f76c6614e4b30a98db901247630d908"
+
+[[package]]
+name = "fearless_simd_macros"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3e91d94c6885390b81782d7ee60fd6583b33907333a8b340de25ccf468353315"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.9",
+]
 
 [[package]]
 name = "find-msvc-tools"
@@ -969,7 +1044,23 @@ dependencies = [
  "peniko",
  "skrifa 0.44.0",
  "smallvec",
- "vello_common",
+ "vello_common 0.2.0",
+]
+
+[[package]]
+name = "glifo"
+version = "0.5.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9ae2e3b09ea1cc45c994a405e4d4154901d4caa867d3e1be3a02be641f62fefa"
+dependencies = [
+ "bytemuck",
+ "foldhash 0.2.0",
+ "hashbrown 0.17.1",
+ "log",
+ "peniko",
+ "skrifa 0.49.0",
+ "smallvec",
+ "vello_common 0.4.0",
 ]
 
 [[package]]
@@ -2986,7 +3077,23 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bbb2141a2bca6e6d598e471fd4d1d7eed8e020aad6a28187edda07f091a325dd"
 dependencies = [
  "bytemuck",
- "fearless_simd",
+ "fearless_simd 0.4.1",
+ "guillotiere",
+ "log",
+ "peniko",
+ "smallvec",
+ "thiserror 2.0.21",
+]
+
+[[package]]
+name = "vello_common"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6d9447018538224861c1bd825471dcc67ffa973c97de666bf6296b72dbb2f166"
+dependencies = [
+ "bytemuck",
+ "fearless_simd 1.4.0",
+ "fearless_simd_macros",
  "guillotiere",
  "log",
  "peniko",
@@ -3001,9 +3108,23 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ace506ca414548966fcf3c283be94eb1cad8254de488791ee698bf438b0890a9"
 dependencies = [
  "bytemuck",
- "glifo",
+ "glifo 0.3.0",
  "hashbrown 0.17.1",
- "vello_common",
+ "vello_common 0.2.0",
+]
+
+[[package]]
+name = "vello_cpu"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5d6b3db720c5d3aa8783cb1c042d8a77142df70bd0f742dc9005f6d6efe33ebf"
+dependencies = [
+ "bytemuck",
+ "fearless_simd 1.4.0",
+ "fearless_simd_macros",
+ "glifo 0.5.0",
+ "hashbrown 0.17.1",
+ "vello_common 0.4.0",
 ]
 
 [[package]]
